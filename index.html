@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Café Minimalista</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Estilos del sitio -->
+    <link href="cssZ/styles.css" rel="stylesheet" />
+
+    <style>
+        /* ── Variables de café ── */
+        :root {
+            --cafe-dark:    #1a0f0a;
+            --cafe-brown:   #6b3a2a;
+            --cafe-caramel: #c07941;
+            --cafe-cream:   #f5ede3;
+            --cafe-warm:    #fdf8f3;
+        }
+
+        /* ── Reset / base ── */
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Archivo', sans-serif; color: #2c1810; background: #fff; }
+
+        /* ── NAVBAR ── */
+        #mainNav {
+            background: rgba(26,15,10,0.97);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 0;
+            transition: all 0.3s;
+        }
+        #mainNav .navbar-brand {
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+        }
+        #mainNav .nav-link {
+            color: rgba(255,255,255,0.75) !important;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.4rem 0.9rem !important;
+            transition: color 0.2s;
+        }
+        #mainNav .nav-link:hover { color: var(--cafe-caramel) !important; }
+        #mainNav .btn-nav-cta {
+            background: var(--cafe-caramel);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.45rem 1.2rem;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        #mainNav .btn-nav-cta:hover { background: #a8642e; }
+        .navbar-toggler { border: 1px solid rgba(255,255,255,0.3); }
+        .navbar-toggler-icon { filter: invert(1); }
+
+        /* ── HERO ── */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: scale(1.04);
+            transition: transform 8s ease;
+        }
+        #hero:hover .hero-bg { transform: scale(1); }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(10,5,2,0.62) 0%,
+                rgba(10,5,2,0.48) 50%,
+                rgba(10,5,2,0.72) 100%
+            );
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        #hero h1 {
+            font-size: clamp(2.2rem, 5.5vw, 4rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.12;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        #hero h1 span { color: var(--cafe-caramel); }
+        #hero p {
+            color: rgba(255,255,255,0.78);
+            font-size: 1.1rem;
+            line-height: 1.75;
+            max-width: 560px;
+            margin: 0 0 2rem;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.3);
+        }
+        .btn-hero-primary {
+            background: var(--cafe-caramel);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s, transform 0.2s;
+            margin-right: 0.75rem;
+        }
+        .btn-hero-primary:hover { background: #a8642e; transform: translateY(-2px); color: #fff; }
+        .btn-hero-secondary {
+            color: rgba(255,255,255,0.7);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .btn-hero-secondary:hover { color: #fff; border-color: rgba(255,255,255,0.6); }
+        #hero img {
+            border-radius: 20px;
+            max-width: 100%;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+        /* scroll indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.4);
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+
+        /* ── SECTION HEADERS ── */
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            color: var(--cafe-dark);
+            margin-bottom: 0.5rem;
+        }
+        .section-subtitle {
+            color: var(--cafe-caramel);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: block;
+            margin-bottom: 0.6rem;
+        }
+        .section-lead {
+            color: #7a6055;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 560px;
+        }
+
+        /* ── CARACTERÍSTICAS ── */
+        #caracteristicas {
+            padding: 100px 0;
+            background: var(--cafe-warm);
+        }
+        .feature-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.25s, box-shadow 0.25s;
+            height: 100%;
+        }
+        .feature-box:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(0,0,0,0.1); }
+        .feature-icon {
+            width: 64px; height: 64px;
+            background: linear-gradient(135deg, var(--cafe-caramel), var(--cafe-brown));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-size: 1.6rem;
+            color: #fff;
+        }
+        .feature-box h4 { font-size: 1rem; font-weight: 700; color: var(--cafe-dark); margin-bottom: 0.5rem; }
+        .feature-box p  { font-size: 0.88rem; color: #7a6055; margin: 0; line-height: 1.6; }
+
+        /* ── DESTACADO (about) ── */
+        #destacado {
+            padding: 100px 0;
+            background: #fff;
+        }
+        #destacado img {
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            width: 100%;
+            object-fit: cover;
+        }
+        .about-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+            font-size: 0.95rem;
+            color: #4a3428;
+        }
+        .about-list li i { color: var(--cafe-caramel); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+        .btn-about {
+            background: var(--cafe-dark);
+            color: #fff;
+            border-radius: 50px;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+        .btn-about:hover { background: var(--cafe-brown); color: #fff; }
+
+        /* ── CONTADORES ── */
+        #contadores {
+            padding: 70px 0;
+            background: var(--cafe-dark);
+        }
+        .counter-item { text-align: center; }
+        .counter-item .number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--cafe-caramel);
+            line-height: 1;
+            display: block;
+        }
+        .counter-item .label {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-top: 0.4rem;
+            display: block;
+        }
+        .counter-divider {
+            width: 1px;
+            background: rgba(255,255,255,0.12);
+            align-self: stretch;
+        }
+
+        /* ── CATÁLOGO (granos) ── */
+        #catalogo {
+            padding: 100px 0;
+            background: var(--cafe-warm);
+        }
+        .bean-card-v2 {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .bean-card-v2:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.13); }
+        .bean-card-v2 .card-img { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+        .bean-card-v2 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+        .bean-card-v2:hover .card-img img { transform: scale(1.06); }
+        .bean-origin-badge {
+            position: absolute; top: 0.8rem; left: 0.8rem;
+            background: rgba(26,15,10,0.8);
+            color: var(--cafe-caramel);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.3rem 0.7rem;
+            border-radius: 50px;
+        }
+        .bean-card-v2 .card-body { padding: 1.4rem 1.5rem 1.6rem; }
+        .bean-card-v2 h4 { font-size: 1.05rem; font-weight: 700; color: var(--cafe-dark); margin-bottom: 0.4rem; }
+        .bean-card-v2 p { font-size: 0.87rem; color: #7a6055; margin: 0; line-height: 1.6; }
+        .bean-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--cafe-caramel);
+            border: 1px solid var(--cafe-caramel);
+            border-radius: 50px;
+            padding: 0.15rem 0.6rem;
+            margin-top: 0.75rem;
+        }
+
+        /* ── TESTIMONIOS ── */
+        #testimonios {
+            padding: 100px 0;
+            background: #fff;
+        }
+        .testimonial-card {
+            background: var(--cafe-warm);
+            border-radius: 18px;
+            padding: 2rem;
+            height: 100%;
+            border-left: 4px solid var(--cafe-caramel);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .testimonial-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+        .testimonial-quote { font-size: 2rem; color: var(--cafe-caramel); line-height: 1; margin-bottom: 0.75rem; }
+        .testimonial-card p { font-size: 0.95rem; color: #4a3428; font-style: italic; line-height: 1.7; margin-bottom: 1.25rem; }
+        .testimonial-author { display: flex; align-items: center; gap: 0.85rem; }
+        .testimonial-avatar {
+            width: 46px; height: 46px;
+            background: linear-gradient(135deg, var(--cafe-caramel), var(--cafe-brown));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 700; font-size: 1rem; flex-shrink: 0;
+        }
+        .testimonial-author strong { display: block; font-size: 0.9rem; color: var(--cafe-dark); }
+        .testimonial-author span { font-size: 0.78rem; color: #9a8075; }
+
+        /* ── PRODUCTO DESTACADO ── */
+        #producto {
+            padding: 100px 0;
+            background: var(--cafe-dark);
+        }
+        #producto .product-wrap {
+            background: rgba(255,255,255,0.05);
+            border-radius: 24px;
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        #producto .product-copy {
+            padding: 3rem 3.5rem;
+            flex: 1 1 340px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        #producto .product-img { flex: 1 1 340px; overflow: hidden; min-height: 300px; }
+        #producto .product-img img { width: 100%; height: 100%; object-fit: cover; }
+        #producto .label-new {
+            display: inline-block;
+            color: var(--cafe-caramel);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
+        }
+        #producto h2 { color: #fff; font-size: clamp(1.5rem,3vw,2rem); margin-bottom: 1rem; }
+        #producto p { color: rgba(255,255,255,0.65); font-size: 0.97rem; line-height: 1.7; margin-bottom: 1.75rem; }
+        .btn-product {
+            background: var(--cafe-caramel);
+            color: #fff;
+            border-radius: 50px;
+            padding: 0.7rem 2rem;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+            align-self: flex-start;
+        }
+        .btn-product:hover { background: #a8642e; color: #fff; }
+
+        /* ── FAQ ── */
+        #faq {
+            padding: 100px 0;
+            background: var(--cafe-warm);
+        }
+        .accordion-button {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--cafe-dark);
+            background: #fff;
+        }
+        .accordion-button:not(.collapsed) {
+            background: var(--cafe-dark);
+            color: #fff;
+            box-shadow: none;
+        }
+        .accordion-button::after { filter: none; }
+        .accordion-button:not(.collapsed)::after { filter: invert(1); }
+        .accordion-item { border: none; margin-bottom: 0.5rem; border-radius: 10px !important; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .accordion-body { font-size: 0.92rem; color: #5a4035; line-height: 1.7; background: #fff; }
+
+        /* ── CONTACTO ── */
+        #contacto {
+            padding: 100px 0;
+            background: #fff;
+        }
+        .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.75rem; }
+        .contact-icon {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, var(--cafe-caramel), var(--cafe-brown));
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.1rem; flex-shrink: 0;
+        }
+        .contact-info-item h6 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cafe-caramel); margin-bottom: 0.2rem; }
+        .contact-info-item p { font-size: 0.92rem; color: #4a3428; margin: 0; line-height: 1.5; }
+        .form-control, .form-select {
+            border: 1px solid #e0d4cc;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            font-size: 0.92rem;
+            color: var(--cafe-dark);
+            background: var(--cafe-warm);
+            transition: border-color 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--cafe-caramel);
+            box-shadow: 0 0 0 3px rgba(192,121,65,0.15);
+            background: #fff;
+        }
+        .btn-contact {
+            background: var(--cafe-dark);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.75rem 2.5rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-contact:hover { background: var(--cafe-brown); }
+
+        /* ── EQUIPO ── */
+        #equipo {
+            padding: 100px 0;
+            background: var(--cafe-warm);
+        }
+        .team-card { text-align: center; }
+        .team-avatar {
+            width: 110px; height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.1rem;
+            display: block;
+            border: 4px solid var(--cafe-caramel);
+        }
+        .team-avatar-placeholder {
+            width: 110px; height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cafe-caramel), var(--cafe-brown));
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.1rem;
+            font-size: 2.5rem;
+            color: rgba(255,255,255,0.5);
+        }
+        .team-card h5 { font-size: 1rem; font-weight: 700; color: var(--cafe-dark); margin-bottom: 0.2rem; }
+        .team-card .role { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--cafe-caramel); margin-bottom: 0.6rem; }
+        .team-card p { font-size: 0.86rem; color: #7a6055; line-height: 1.6; }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--cafe-dark);
+            padding: 60px 0 30px;
+        }
+        footer .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.05em;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+        footer .footer-desc { color: rgba(255,255,255,0.45); font-size: 0.87rem; line-height: 1.7; margin-bottom: 1.25rem; }
+        footer h6 { color: #fff; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 1rem; }
+        footer ul { list-style: none; padding: 0; margin: 0; }
+        footer ul li { margin-bottom: 0.5rem; }
+        footer ul li a { color: rgba(255,255,255,0.5); font-size: 0.87rem; text-decoration: none; transition: color 0.2s; }
+        footer ul li a:hover { color: var(--cafe-caramel); }
+        footer .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+        footer .footer-bottom p { color: rgba(255,255,255,0.3); font-size: 0.82rem; margin: 0; }
+        footer .footer-bottom a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+        footer .footer-bottom a:hover { color: var(--cafe-caramel); }
+
+        /* ── Back to top ── */
+        #back-to-top {
+            position: fixed;
+            bottom: 1.5rem; right: 1.5rem;
+            width: 44px; height: 44px;
+            background: var(--cafe-caramel);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+            z-index: 999;
+            transition: background 0.2s;
+        }
+        #back-to-top.visible { display: flex; }
+        #back-to-top:hover { background: var(--cafe-brown); }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            #hero { padding-top: 100px; min-height: auto; padding-bottom: 60px; }
+            #hero img { margin-top: 2.5rem; }
+            #producto .product-copy { padding: 2rem; }
+            .counter-divider { display: none; }
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- ╔═══════════ NAVBAR ═══════════╗ -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="#hero">Café de Origen</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav ms-auto me-3 my-2 my-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#caracteristicas">Características</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#destacado">Proceso</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogo">Granos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonios">Reseñas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+                <a class="btn-nav-cta" href="https://www.google.com/maps/search/cafe+de+especialidad+Palermo+Buenos+Aires/">
+                    <i class="bi-geo-alt-fill me-1"></i> Visítanos
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ╔═══════════ HERO ═══════════╗ -->
+    <section id="hero">
+        <div class="hero-bg" style="background-image: url('assets/img/cafe-hero-latte.jpg');"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-7">
+                    <h1>Precisión,<br><span>origen</span> y sabor.</h1>
+                    <p>Café de especialidad con diseño minimalista. Cada taza es el resultado de un proceso cuidado desde la finca hasta tu mesa, con foco en claridad, aroma y cuerpo.</p>
+                    <div>
+                        <a class="btn-hero-primary" href="#destacado">Conocer proceso</a>
+                        <a class="btn-hero-secondary" href="#catalogo">Ver granos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#caracteristicas" class="scroll-down"><i class="bi-chevron-compact-down"></i></a>
+    </section>
+
+    <!-- ╔═══════════ CARACTERÍSTICAS ═══════════╗ -->
+    <section id="caracteristicas">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-subtitle">Por qué elegirnos</span>
+                <h2 class="section-title">Lo que hace único a nuestro café</h2>
+                <p class="section-lead mx-auto text-center">Cada decisión, desde la elección del grano hasta el método de extracción, está pensada para poner el sabor en primer plano.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="bi-geo-alt-fill"></i></div>
+                        <h4>Origen Seleccionado</h4>
+                        <p>Grano proveniente de fincas certificadas con trazabilidad completa de origen.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="bi-thermometer-half"></i></div>
+                        <h4>Tueste Preciso</h4>
+                        <p>Control exacto de temperatura y perfil de sabor en lotes pequeños.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="bi-cup-hot-fill"></i></div>
+                        <h4>Extracción Perfecta</h4>
+                        <p>Parámetros de extracción diseñados para resaltar cada nota del grano.</p>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="feature-box">
+                        <div class="feature-icon"><i class="bi-box-seam-fill"></i></div>
+                        <h4>Frescura Garantizada</h4>
+                        <p>Empacado al vacío para conservar aroma y calidad hasta la última taza.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ DESTACADO / ABOUT ═══════════╗ -->
+    <section id="destacado">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="assets/img/cafevaso.png" alt="Café servido en vaso" style="aspect-ratio:3/4; object-fit:cover; width:100%; border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,0.1);" />
+                </div>
+                <div class="col-lg-6">
+                    <span class="section-subtitle">Nuestro proceso</span>
+                    <h2 class="section-title">La precisión y elegancia en cada extracción</h2>
+                    <p class="section-lead">Cada café que servimos es el resultado de decisiones técnicas tomadas con cuidado: selección de origen, perfil de tueste, receta de extracción y presentación final.</p>
+                    <ul class="about-list">
+                        <li><i class="bi-check-circle-fill"></i> Cada función está pensada para ofrecer claridad y cuerpo en taza.</li>
+                        <li><i class="bi-check-circle-fill"></i> Nuestro mecanismo de tueste es repetible y preciso lote a lote.</li>
+                        <li><i class="bi-check-circle-fill"></i> Diseñado para quienes valoran tanto la estética como el sabor real.</li>
+                        <li><i class="bi-check-circle-fill"></i> Café de especialidad evaluado por Q-Graders certificados.</li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ CONTADORES ═══════════╗ -->
+    <section id="contadores">
+        <div class="container">
+            <div class="row g-4 align-items-center justify-content-center text-center">
+                <div class="col-6 col-md-3">
+                    <div class="counter-item">
+                        <span class="number">3</span>
+                        <span class="label">origenes</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="counter-item">
+                        <span class="number">+500</span>
+                        <span class="label">kilos tostados</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="counter-item">
+                        <span class="number">86+</span>
+                        <span class="label">puntos Q-Grade</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="counter-item">
+                        <span class="number">4</span>
+                        <span class="label">años de experiencia</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ CATÁLOGO / GRANOS ═══════════╗ -->
+    <section id="catalogo">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-subtitle">Selección de granos</span>
+                <h2 class="section-title">Perfiles pensados para cada ritual</h2>
+                <p class="section-lead mx-auto text-center">Cada origen se elige por su equilibrio entre dulzor, acidez y cuerpo. Tostamos en lotes pequeños para conservar aroma, textura y claridad en taza.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="bean-card-v2">
+                        <div class="card-img">
+                            <img src="assets/img/cafecolombia.jpg" alt="Café Colombia" />
+                            <span class="bean-origin-badge">Colombia</span>
+                        </div>
+                        <div class="card-body">
+                            <h4>Caramelo y cacao</h4>
+                            <p>Un grano redondo, ideal para espresso y bebidas con leche. Notas dulces y cuerpo pleno.</p>
+                            <span class="bean-tag">Espresso · Latte</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bean-card-v2">
+                        <div class="card-img">
+                            <img src="assets/img/cafebrasil.jpg" alt="Café Brasil" />
+                            <span class="bean-origin-badge">Brasil</span>
+                        </div>
+                        <div class="card-body">
+                            <h4>Avellana tostada</h4>
+                            <p>Cuerpo suave, baja acidez y final dulce. Perfecto para todos los días y métodos simples.</p>
+                            <span class="bean-tag">Prensa francesa · Moka</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="bean-card-v2">
+                        <div class="card-img">
+                            <img src="assets/img/cafeetiopia.png" alt="Café Etiopía" />
+                            <span class="bean-origin-badge">Etiopía</span>
+                        </div>
+                        <div class="card-body">
+                            <h4>Floral y cítrico</h4>
+                            <p>Perfil brillante, aromático y perfecto para métodos filtrados como V60 o Chemex.</p>
+                            <span class="bean-tag">V60 · Cold Brew</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ PRODUCTO DESTACADO ═══════════╗ -->
+    <section id="producto">
+        <div class="container">
+            <div class="product-wrap">
+                <div class="product-copy">
+                    <span class="label-new">&#9679; Nuevo Blend</span>
+                    <h2>Latte de origen dorado</h2>
+                    <p>Una versión fría y refrescante de nuestro blend Colombia + Brasil, con notas de caramelo, textura cremosa y un final tostado que invita a disfrutar cada sorbo sin apuro. Servido sobre hielo para resaltar toda su complejidad.</p>
+                    <a class="btn-product" href="https://www.google.com/maps/search/cafe+de+especialidad+Palermo+Buenos+Aires/">Probar ahora</a>
+                </div>
+                <div class="product-img">
+                    <img src="assets/img/cafe_2.jpg" alt="Latte de origen dorado frío" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ TESTIMONIOS ═══════════╗ -->
+    <section id="testimonios">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-subtitle">Reseñas</span>
+                <h2 class="section-title">Lo que dicen quienes vuelven</h2>
+                <p class="section-lead mx-auto text-center">Necesarios para confirmar que lo que hacemos tiene impacto real en quienes lo prueban.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>El espresso tiene una crema impecable y un sabor profundo, sin ser pesado. Se nota que el grano es de calidad.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">M</div>
+                            <div>
+                                <strong>Martina G.</strong>
+                                <span>Cliente habitual</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>La cafetería se siente tranquila, cuidada y con una estética muy clara. Un espacio donde el café es el protagonista.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">T</div>
+                            <div>
+                                <strong>Tomás R.</strong>
+                                <span>Cliente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="testimonial-quote">"</div>
+                        <p>Me gustó que expliquen el origen del grano sin vueltas. Todo se siente artesanal y honesto.</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">L</div>
+                            <div>
+                                <strong>Lucía P.</strong>
+                                <span>Cliente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ FAQ ═══════════╗ -->
+    <section id="faq">
+        <div class="container">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-4">
+                    <span class="section-subtitle">Preguntas frecuentes</span>
+                    <h2 class="section-title">Para aclarar dudas generales</h2>
+                    <p class="section-lead">Si tenés alguna pregunta que no está acá, escribinos por Instagram o directamente al local.</p>
+                </div>
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    ¿Los granos tienen garantía de frescura?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Sí. Todos nuestros granos se tuestan en lotes pequeños y se envasan al vacío dentro de las 48hs del tueste. Recomendamos consumirlos dentro de los 30 días de apertura.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    ¿Cómo sé qué grano elegir según mi método?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">En cada producto indicamos los métodos recomendados. Colombia es ideal para espresso y leche. Brasil para prensa y moka. Etiopía para filtrado como V60 o Chemex.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    ¿Hacen envíos?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Sí, realizamos envíos a toda la Ciudad de Buenos Aires y Gran Buenos Aires. Para el interior del país consultar disponibilidad por Instagram.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    ¿Cuánto tarda en llegar el pedido?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">El tiempo de entrega es de 2 a 4 días hábiles dentro de CABA, según tu ubicación y disponibilidad de stock.</div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    ¿Puedo visitar el local y tomar café en el lugar?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">Sí. Abrimos de lunes a sábado de 8 a 20hs. Podes venir, conocer el espacio, probar los blends y llevarte café. Honduras 4969, Palermo, CABA.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ CONTACTO ═══════════╗ -->
+    <section id="contacto">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-subtitle">Contacto</span>
+                <h2 class="section-title">Con esta información nos encontras</h2>
+            </div>
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="bi-geo-alt-fill"></i></div>
+                        <div>
+                            <h6>Ubicación</h6>
+                            <p>Honduras 4969<br>Palermo, CABA</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="bi-telephone-fill"></i></div>
+                        <div>
+                            <h6>Teléfono</h6>
+                            <p>+54 11 9800-0000<br>+54 11 9900-0001</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="bi-envelope-fill"></i></div>
+                        <div>
+                            <h6>Correo</h6>
+                            <p>hola@cafedeorigen.com<br>pedidos@cafedeorigen.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-icon"><i class="bi-clock-fill"></i></div>
+                        <div>
+                            <h6>Horarios</h6>
+                            <p>Lunes a Sábado<br>8:00 AM – 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <input type="text" class="form-control" placeholder="Tu nombre" />
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="email" class="form-control" placeholder="Tu email" />
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Asunto" />
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control" rows="5" placeholder="Tu mensaje…"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-contact">Enviar mensaje</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ EQUIPO ═══════════╗ -->
+    <section id="equipo">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-subtitle">Nuestro equipo</span>
+                <h2 class="section-title">Las personas detrás del café</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-6 col-md-3">
+                    <div class="team-card">
+                        <img src="assets/img/sofiamontero.jpg" alt="Sofía Montero" class="team-avatar" />
+                        <h5>Sofía Montero</h5>
+                        <div class="role">Head Barista</div>
+                        <p>Asegura que cada taza sea una experiencia consistente y memorable.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="team-card">
+                        <img src="assets/img/martinreyes.jpg" alt="Martín Reyes" class="team-avatar" />
+                        <h5>Martín Reyes</h5>
+                        <div class="role">Roaster / Q-Grader</div>
+                        <p>Diseña los perfiles de tueste y selecciona los orígenes de cada temporada.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="team-card">
+                        <img src="assets/img/camilatorres.jpg" alt="Camila Torres" class="team-avatar" />
+                        <h5>Camila Torres</h5>
+                        <div class="role">Atención al cliente</div>
+                        <p>Te ayuda a encontrar el blend ideal y resuelve todas tus dudas.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="team-card">
+                        <img src="assets/img/lucasfarias.jpg" alt="Lucas Farias" class="team-avatar" />
+                        <h5>Lucas Farias</h5>
+                        <div class="role">Logística y envíos</div>
+                        <p>Supervisa cada envío para que tu café llegue fresco y a tiempo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ╔═══════════ FOOTER ═══════════╗ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <span class="footer-brand">Café de Origen</span>
+                    <p class="footer-desc">Café minimalista de especialidad con origen certificado. Palermo, Buenos Aires.</p>
+                    <div class="d-flex gap-2">
+                        <a href="https://www.instagram.com/specialtycoffeeassociation/" style="color:rgba(255,255,255,0.4);font-size:1.3rem;text-decoration:none;" title="Instagram"><i class="bi-instagram"></i></a>
+                        <a href="https://sca.coffee/" style="color:rgba(255,255,255,0.4);font-size:1.3rem;text-decoration:none;margin-left:0.5rem;" title="Web"><i class="bi-globe"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Navegación</h6>
+                    <ul>
+                        <li><a href="#hero">Inicio</a></li>
+                        <li><a href="#caracteristicas">Características</a></li>
+                        <li><a href="#destacado">Proceso</a></li>
+                        <li><a href="#catalogo">Granos</a></li>
+                        <li><a href="#equipo">Equipo</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6>Otros</h6>
+                    <ul>
+                        <li><a href="https://sca.coffee/">Trazabilidad</a></li>
+                        <li><a href="https://perfectdailygrind.com/es/">Perfil de sabor</a></li>
+                        <li><a href="https://sca.coffee/research">Investigación</a></li>
+                        <li><a href="#">Términos de uso</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6>Contacto</h6>
+                    <ul>
+                        <li style="color:rgba(255,255,255,0.5);font-size:0.87rem;margin-bottom:0.4rem;">Honduras 4969, Palermo, CABA</li>
+                        <li style="color:rgba(255,255,255,0.5);font-size:0.87rem;margin-bottom:0.4rem;"><strong style="color:rgba(255,255,255,0.3)">Tel:</strong> +54 11 9800-0000</li>
+                        <li style="color:rgba(255,255,255,0.5);font-size:0.87rem;margin-bottom:0.4rem;"><strong style="color:rgba(255,255,255,0.3)">Email:</strong> hola@cafedeorigen.com</li>
+                        <li style="color:rgba(255,255,255,0.5);font-size:0.87rem;">Lun–Sab: 8:00 AM – 8:00 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 <strong style="color:rgba(255,255,255,0.5)">Café de Origen</strong> — Todos los derechos reservados &nbsp;·&nbsp; <a href="#">Privacidad</a> &nbsp;·&nbsp; <a href="#">Términos</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top -->
+    <button id="back-to-top" title="Volver arriba"><i class="bi-arrow-up"></i></button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Back to top
+        const btn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            btn.classList.toggle('visible', window.scrollY > 400);
+        });
+        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Navbar scroll effect
+        const nav = document.getElementById('mainNav');
+        window.addEventListener('scroll', () => {
+            nav.style.padding = window.scrollY > 60 ? '0.4rem 0' : '0.75rem 0';
+        });
+
+        // Smooth close mobile menu on link click
+        document.querySelectorAll('#navbarMain .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                const toggler = document.querySelector('.navbar-toggler');
+                if (window.getComputedStyle(toggler).display !== 'none') toggler.click();
+            });
+        });
+    </script>
+</body>
+</html>

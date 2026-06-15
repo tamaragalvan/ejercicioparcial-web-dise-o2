@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" role="img" aria-labelledby="title desc">
+  <title id="title">Proceso de cafe</title>
+  <desc id="desc">Granos, tueste, extraccion y empaque representados con formas minimalistas.</desc>
+  <defs>
+    <linearGradient id="line" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#4b2414"/>
+      <stop offset=".5" stop-color="#b56a21"/>
+      <stop offset="1" stop-color="#d6a13a"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect width="720" height="720" rx="48" fill="#0A0A0A"/>
+  <circle cx="360" cy="360" r="246" fill="none" stroke="url(#line)" stroke-width="3" opacity=".45"/>
+  <circle cx="360" cy="360" r="170" fill="#171717" stroke="#2b2b2b"/>
+  <g filter="url(#softShadow)">
+    <ellipse cx="292" cy="310" rx="70" ry="92" fill="#6b341d" transform="rotate(-28 292 310)"/>
+    <path d="M265 237c18 54 30 102 21 160" stroke="#d6a13a" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <ellipse cx="424" cy="310" rx="70" ry="92" fill="#8a4b24" transform="rotate(28 424 310)"/>
+    <path d="M453 237c-20 54-34 102-26 160" stroke="#d6a13a" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <path d="M254 440h214v50c0 57-46 103-103 103h-8c-57 0-103-46-103-103v-50Z" fill="#F5F5F5"/>
+    <path d="M466 459h34c34 0 58 24 58 55s-24 55-58 55h-35" fill="none" stroke="#F5F5F5" stroke-width="22"/>
+    <path d="M296 440h130" stroke="#d6a13a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g fill="none" stroke="url(#line)" stroke-width="8" stroke-linecap="round">
+    <path d="M360 90v58"/>
+    <path d="M360 572v58"/>
+    <path d="M90 360h58"/>
+    <path d="M572 360h58"/>
+  </g>
+  <g fill="#F5F5F5" font-family="Arial, sans-serif" font-size="24" font-weight="700" opacity=".92">
+    <text x="360" y="76" text-anchor="middle">ORIGEN</text>
+    <text x="360" y="672" text-anchor="middle">FRESCURA</text>
+    <text x="84" y="368" text-anchor="middle">TUESTE</text>
+    <text x="636" y="368" text-anchor="middle">EXTRACCION</text>
+  </g>
+</svg>
